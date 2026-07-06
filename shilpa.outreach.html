@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shilpa Sandhya — Cold Outreach Playbook</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #090B0F;
+  --bg2:        #0F1218;
+  --bg3:        #151820;
+  --surface:    #1C2030;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.04);
+  --violet:     #7C6FE8;
+  --violet-soft:rgba(124,111,232,0.12);
+  --violet-glow:rgba(124,111,232,0.06);
+  --cream:      #F0EDE8;
+  --cream2:     rgba(240,237,232,0.7);
+  --cream3:     rgba(240,237,232,0.38);
+  --teal:       #3DBFA0;
+  --teal-soft:  rgba(61,191,160,0.1);
+  --amber:      #E8A84A;
+  --amber-soft: rgba(232,168,74,0.1);
+  --red:        #E05252;
+  --red-soft:   rgba(224,82,82,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 820px; margin: 0 auto; padding: 0 32px 100px; }
+
+.cover { position: relative; margin: 0 -32px; padding: 80px 64px 64px; background: var(--bg); overflow: hidden; border-bottom: 1px solid var(--border); }
+.cover-noise { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; }
+.cover-gradient { position: absolute; top: -150px; right: -150px; width: 700px; height: 700px; background: radial-gradient(circle at 75% 25%, rgba(124,111,232,0.09) 0%, transparent 60%); pointer-events: none; }
+.cover-gradient-2 { position: absolute; bottom: -100px; left: -100px; width: 500px; height: 500px; background: radial-gradient(circle at 20% 80%, rgba(61,191,160,0.05) 0%, transparent 60%); pointer-events: none; }
+.cover-tag { display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--violet); border: 1px solid rgba(124,111,232,0.3); background: rgba(124,111,232,0.06); padding: 5px 12px; border-radius: 2px; margin-bottom: 28px; position: relative; }
+.cover-tag::before { content:''; width:5px; height:5px; background:var(--violet); border-radius:50%; flex-shrink:0; }
+.cover h1 { font-family: 'Instrument Serif', serif; font-size: 54px; line-height: 1.1; color: var(--cream); margin-bottom: 8px; position: relative; letter-spacing: -0.5px; }
+.cover h1 em { color: var(--violet); font-style: italic; }
+.cover-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--cream3); letter-spacing: 1.5px; margin-bottom: 48px; position: relative; }
+.cover-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; position: relative; }
+.cover-meta-item { background: var(--bg2); padding: 16px 20px; }
+.cover-meta-label { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 5px; }
+.cover-meta-val { font-size: 13px; color: var(--cream2); font-weight: 500; }
+.warning-strip { background: rgba(124,111,232,0.06); border: 1px solid rgba(124,111,232,0.2); border-radius: 4px; padding: 18px 24px; margin: 40px 0 0; display: flex; gap: 16px; align-items: flex-start; }
+.warning-icon { font-size: 18px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+.warning-text { font-size: 13px; color: var(--cream2); line-height: 1.65; }
+.warning-text strong { color: var(--violet); font-weight: 600; }
+
+.section { margin-top: 72px; }
+.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.section-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; color: var(--violet); flex-shrink: 0; margin-top: 3px; }
+.section-title { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--cream); letter-spacing: -0.3px; flex: 1; }
+.section-sublabel { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+
+.snapshot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.snapshot-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: 20px 22px; }
+.snapshot-card.wide { grid-column: span 2; }
+.snapshot-card-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+.snapshot-card-body { font-size: 13.5px; color: var(--cream2); line-height: 1.65; }
+.snapshot-card-body strong { color: var(--cream); font-weight: 600; }
+
+.insight { background: var(--bg2); border-left: 2px solid var(--violet); border-radius: 0 6px 6px 0; padding: 18px 22px; margin: 16px 0; }
+.insight-label { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+.insight p { font-size: 13px; color: var(--cream2); line-height: 1.7; }
+
+.tier-block { margin-bottom: 28px; }
+.tier-label { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.tier-badge { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; border: 1px solid; }
+.tier-badge.primary { color: var(--violet); border-color: rgba(124,111,232,0.35); background: var(--violet-soft); }
+.tier-badge.secondary { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.tier-badge.tertiary { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+.tier-desc { font-size: 12px; color: var(--cream3); }
+.company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.company-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; position: relative; }
+.company-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: 6px 6px 0 0; }
+.company-card.primary::before { background: var(--violet); }
+.company-card.secondary::before { background: var(--teal); }
+.company-card.tertiary::before { background: var(--amber); }
+.company-name { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 3px; }
+.company-type { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cream3); margin-bottom: 8px; }
+.company-why { font-size: 12px; color: var(--cream2); line-height: 1.55; }
+.company-pain { margin-top: 8px; font-size: 11px; color: var(--violet); font-family: 'JetBrains Mono', monospace; }
+
+.stakeholder-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.stakeholder-table th { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 16px; background: var(--bg2); border-bottom: 1px solid var(--border); border-right: 1px solid var(--border2); }
+.stakeholder-table th:last-child { border-right: none; }
+.stakeholder-table td { padding: 12px 16px; font-size: 12.5px; color: var(--cream2); border-bottom: 1px solid var(--border2); vertical-align: top; line-height: 1.55; }
+.stakeholder-table tr:last-child td { border-bottom: none; }
+.stakeholder-table td:first-child { font-weight: 700; color: var(--cream); font-size: 13px; white-space: nowrap; }
+.stakeholder-table tr:nth-child(odd) td { background: var(--bg2); }
+.stakeholder-table tr:nth-child(even) td { background: var(--surface); }
+.priority-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot-violet { background: var(--violet); }
+.dot-teal { background: var(--teal); }
+.dot-amber { background: var(--amber); }
+
+.search-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.search-block-header { background: var(--bg3); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.search-block-title { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream3); }
+.search-block-body { padding: 14px 18px; display: flex; flex-direction: column; gap: 7px; }
+.search-term { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--cream); }
+.search-term::before { content: '›'; color: var(--violet); font-size: 16px; line-height: 1; flex-shrink: 0; }
+
+.protocol-steps { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.protocol-step { display: grid; grid-template-columns: 48px 1fr; background: var(--bg2); border: 1px solid var(--border); border-bottom: none; position: relative; }
+.protocol-step:first-child { border-radius: 6px 6px 0 0; }
+.protocol-step:last-child { border-bottom: 1px solid var(--border); border-radius: 0 0 6px 6px; }
+.step-num { background: var(--bg3); border-right: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: center; padding: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); }
+.step-content { padding: 16px 20px; }
+.step-title { font-weight: 700; font-size: 13.5px; color: var(--cream); margin-bottom: 5px; }
+.step-body { font-size: 12.5px; color: var(--cream2); line-height: 1.65; }
+.step-body strong { color: var(--cream); font-weight: 600; }
+.step-body em { color: var(--violet); font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+.signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.signal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+.signal-emoji { font-size: 20px; margin-bottom: 8px; line-height: 1; }
+.signal-title { font-weight: 700; font-size: 13px; color: var(--cream); margin-bottom: 4px; }
+.signal-body { font-size: 12px; color: var(--cream2); line-height: 1.6; }
+.signal-example { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--violet); border-left: 2px solid var(--violet); padding-left: 8px; line-height: 1.5; }
+
+.msg-block { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+.msg-header { background: var(--bg3); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.msg-header-left { display: flex; flex-direction: column; gap: 3px; }
+.msg-title { font-weight: 700; font-size: 13px; color: var(--cream); }
+.msg-subtitle { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+.msg-char { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--teal); background: var(--teal-soft); border: 1px solid rgba(61,191,160,0.2); padding: 3px 8px; border-radius: 2px; }
+.msg-body { padding: 20px 22px; font-size: 13.5px; color: var(--cream2); line-height: 1.8; white-space: pre-wrap; }
+.msg-body .placeholder { color: var(--violet); font-weight: 600; }
+.msg-annotation { background: var(--bg3); border-top: 1px solid var(--border); padding: 12px 20px; display: flex; flex-direction: column; gap: 6px; }
+.msg-annotation-row { display: flex; gap: 10px; align-items: flex-start; font-size: 11.5px; color: var(--cream3); line-height: 1.5; }
+.msg-annotation-row::before { content: '↑'; color: var(--violet); font-size: 12px; flex-shrink: 0; line-height: 1.4; }
+
+.do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.dd-card { border-radius: 6px; overflow: hidden; border: 1px solid; }
+.dd-card.do { border-color: rgba(61,191,160,0.3); }
+.dd-card.dont { border-color: rgba(224,82,82,0.25); }
+.dd-header { padding: 9px 14px; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+.dd-card.do .dd-header { background: var(--teal-soft); color: var(--teal); }
+.dd-card.dont .dd-header { background: var(--red-soft); color: var(--red); }
+.dd-body { padding: 14px 16px; background: var(--bg2); }
+.dd-body ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.dd-body li { font-size: 12.5px; color: var(--cream2); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5; }
+.dd-body li::before { flex-shrink: 0; line-height: 1.5; }
+.dd-card.do .dd-body li::before { content: '✓'; color: var(--teal); }
+.dd-card.dont .dd-body li::before { content: '✗'; color: var(--red); }
+
+.track-table { width: 100%; border-collapse: collapse; }
+.track-table th { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--violet); text-align: left; padding: 10px 14px; background: var(--bg3); border: 1px solid var(--border); border-bottom: 1px solid rgba(124,111,232,0.2); }
+.track-table td { padding: 12px 14px; font-size: 12px; color: var(--cream2); border: 1px solid var(--border2); vertical-align: top; line-height: 1.5; }
+.track-table tr:nth-child(odd) td { background: var(--bg2); }
+.track-table tr:nth-child(even) td { background: var(--surface); }
+.status-pill { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1px; padding: 3px 8px; border-radius: 2px; border: 1px solid; white-space: nowrap; }
+.sp-sent { color: var(--violet); border-color: rgba(124,111,232,0.3); background: var(--violet-soft); }
+.sp-replied { color: var(--teal); border-color: rgba(61,191,160,0.3); background: var(--teal-soft); }
+.sp-dead { color: var(--cream3); border-color: var(--border); background: transparent; }
+.sp-followup { color: var(--amber); border-color: rgba(232,168,74,0.3); background: var(--amber-soft); }
+
+.footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.footer-brand { font-family: 'Instrument Serif', serif; font-size: 22px; color: var(--cream); }
+.footer-brand span { color: var(--violet); }
+.footer-meta { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 1.5px; color: var(--cream3); }
+
+hr.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+.mt-4 { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-noise"></div>
+  <div class="cover-gradient"></div>
+  <div class="cover-gradient-2"></div>
+  <div class="cover-tag">Ark Abroad · Confidential Client Document</div>
+  <h1>Cold Outreach<br><em>Playbook</em></h1>
+  <p class="cover-sub">Shilpa Sandhya &nbsp;·&nbsp; Perth, Australia &nbsp;·&nbsp; 2026</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Target Role</div>
+      <div class="cover-meta-val">Software Engineer · AI/ML Engineer · Data Analyst</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Primary Market</div>
+      <div class="cover-meta-val">Resources, energy & AI-adopting tech teams, Perth</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Visa Status</div>
+      <div class="cover-meta-val">485 · Full Work Rights · Sep 2028</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Availability</div>
+      <div class="cover-meta-val">Immediate</div>
+    </div>
+  </div>
+  <div class="warning-strip mt-4">
+    <div class="warning-icon">⚡</div>
+    <div class="warning-text">
+      This is not a LinkedIn optimisation doc — that's done. This playbook is about one thing: <strong>getting into conversations with people who can hire you before a job is ever posted.</strong> Every section is built for execution. Read it once, then use it.
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 01 — SNAPSHOT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <h2 class="section-title">The Snapshot — Know This Before Writing a Single Message</h2>
+    <span class="section-sublabel">Positioning Summary</span>
+  </div>
+
+  <div class="snapshot-grid">
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Pitch in One Line</div>
+      <div class="snapshot-card-body"><strong>Senior Software Engineer with close to four years of production C/C++ experience on networking systems, now backed by a Master of Data Science and hands-on LLM/RAG work — targeting Software Engineer, ML/AI Engineer, and Data Analyst roles across Perth, full Australian working rights, available immediately.</strong></div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Why She's Different From Every Other Candidate</div>
+      <div class="snapshot-card-body">Most candidates in this market have either solid engineering experience or some AI/data exposure — rarely both, and rarely both at a production level. Shilpa owned production C/C++ on a networking platform running across millions of devices, then personally migrated a real-time speech-to-text pipeline from Python to C++23, cutting inference latency 3 to 12 times. On top of that, her Master of Data Science capstone was a fully working fine-tuned LLM with a RAG pipeline, not a coursework exercise. That combination — someone trusted with production systems who can also ship the AI layer — is genuinely rare at her career stage.</div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">Hard Numbers to Use</div>
+      <div class="snapshot-card-body">
+        <strong>3 to 12x</strong> — faster speech-to-text inference after her Python-to-C++23 migration (Norwood Systems)<br>
+        <strong>30%</strong> — improvement in defect closure rate while leading a four-person team (Tata Elxsi)<br>
+        <strong>2</strong> — production bug fixes she wrote, reviewed and merged into the open-source Dibbler DHCPv6 library<br>
+        <strong>Millions</strong> — of deployed devices running production code she owned (RDK-B Home Gateway)<br>
+        <strong>5.8 million</strong> — mortgage records analysed in a Power BI dashboard surfacing lending risk<br><br>
+        <span style="color:var(--violet);">Use one per message. Not all of them. Each number tells a complete story on its own.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card">
+      <div class="snapshot-card-label">The Three Roles She's Targeting</div>
+      <div class="snapshot-card-body">
+        <strong>Primary:</strong> Software Engineer · Backend/Systems Engineer · Embedded Software Engineer<br>
+        <strong>AI/ML track:</strong> ML Engineer · AI Engineer · Applied AI Engineer<br>
+        <strong>Stretch:</strong> Data Analyst · Business Analyst · BI Analyst<br><br>
+        <span style="color:var(--violet);">Leading with Software Engineer keeps her ACS-qualifying pathway intact, while the AI/ML and Data Analyst framings open two more pools of Perth roles without diluting the core pitch.</span>
+      </div>
+    </div>
+
+    <div class="snapshot-card wide">
+      <div class="snapshot-card-label">The Core Angle — What Every Message Should Communicate</div>
+      <div class="snapshot-card-body">
+        Perth's biggest employers — mining, energy, and government — are under real pressure to modernise legacy systems and pilot AI, but most don't have engineers who can do both the low-level production work and the AI/data layer on top of it. Shilpa is one of the few candidates in this market who has shipped production C/C++ at scale and also built a working, fine-tuned LLM system end to end. Every message should land one idea: "I can be trusted with your production systems, and I can also build the AI layer your team is trying to figure out how to start." That's the pitch: <em style="font-style:italic;">"I've shipped production code running on millions of devices, and I've also built the AI system your team is trying to figure out how to start."</em>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 02 — 20 TARGET COMPANIES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <h2 class="section-title">20 Companies to Target — With Detail</h2>
+    <span class="section-sublabel">Real Companies · Real Pain · Who to Find</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Strategic Bet Behind This List</div>
+    <p>This list spans all three of Shilpa's tracks deliberately: mining, energy, and utilities companies running legacy embedded/networked systems that need her production engineering background; a small set of genuine AI-native or AI-adopting Perth employers where her RAG/fine-tuning work is the headline; and a few data-heavy organisations where her Power BI/Tableau/SQL work is the strongest fit. The common thread is Perth-based operations under real pressure to modernise, giving her three separate doors into the same market instead of one narrow one.</p>
+  </div>
+
+  <!-- TIER 1 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge primary">Tier 1 — Start Here · 8 Companies</span>
+      <span class="tier-desc">Perth-based, actively building AI/digital capability, direct fit for at least one of Shilpa's three tracks</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card primary">
+        <div class="company-name">iCetana</div>
+        <div class="company-type">AI / Video Analytics · Perth</div>
+        <div class="company-why">Perth-based AI company building computer-vision anomaly detection software. Needs engineers who can move between production code and ML model integration — exactly the profile behind Shilpa's Whisper.cpp migration.</div>
+        <div class="company-pain">Pain: scaling AI inference on production hardware while keeping latency low — the problem Shilpa already solved once.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Head of Engineering / Lead ML Engineer · LinkedIn search: "iCetana engineering"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Fortescue Future Industries</div>
+        <div class="company-type">Green Energy / Tech · Perth</div>
+        <div class="company-why">FFI runs a large internal technology function building automation and AI tooling for green hydrogen and renewables projects. Needs software and data engineers comfortable with real industrial systems, not just cloud apps.</div>
+        <div class="company-pain">Pain: integrating AI and analytics into industrial control systems that were never designed for it.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software Engineer, FFI Technology · LinkedIn search: "Fortescue Future Industries software engineer"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Woodside Energy</div>
+        <div class="company-type">Energy / Digital Innovation · Perth</div>
+        <div class="company-why">Woodside has publicly invested in AI copilots and digital-twin tooling across its operations. Needs engineers who are comfortable with legacy operational technology but can also prototype and harden AI features.</div>
+        <div class="company-pain">Pain: extending AI pilots into reliable, production-ready tools — the same "make it production-ready" work behind Shilpa's C++23 migration.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Digital / AI Engineer, Woodside · LinkedIn search: "Woodside digital innovation engineer"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Pawsey Supercomputing Centre</div>
+        <div class="company-type">Research Computing · Perth</div>
+        <div class="company-why">Shilpa's own capstone ran on Pawsey's Setonix supercomputer — a direct, provable connection to their user community. Pawsey supports researchers running LLM and HPC workloads and occasionally hires engineers to support that tooling.</div>
+        <div class="company-pain">Pain: researchers need help getting fine-tuning and RAG workloads running efficiently on HPC infrastructure — literally what Shilpa did as a user of their system.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Research Software Engineer / HPC Support · LinkedIn search: "Pawsey Supercomputing Centre software engineer"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Mineral Resources (MinRes)</div>
+        <div class="company-type">Mining Services · Perth</div>
+        <div class="company-why">MinRes runs its own in-house automation and technology division supporting autonomous and remote-operated mining equipment — C/C++ and embedded networking skills translate directly.</div>
+        <div class="company-pain">Pain: legacy embedded and control systems in mining equipment need engineers who can debug deep, low-level production issues — Shilpa's Tata Elxsi defect work maps directly.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software Engineer, Automation · LinkedIn search: "Mineral Resources software engineer Perth"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">RAC WA</div>
+        <div class="company-type">Insurance / Mobility · Perth</div>
+        <div class="company-why">RAC has a growing data and digital team working on member analytics and mobility products, with clear investment in becoming more data-driven.</div>
+        <div class="company-pain">Pain: needs someone who can bridge day-to-day dashboarding (Power BI/Tableau) with more advanced modelling as their data maturity grows.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst / Data Engineer · LinkedIn search: "RAC WA data analyst"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Curtin Institute for Computation</div>
+        <div class="company-type">Research / Academia · Perth</div>
+        <div class="company-why">Directly adjacent to Shilpa's own UWA research network. Curtin runs applied AI and data science research projects and occasionally hires research software engineers with genuine production backgrounds.</div>
+        <div class="company-pain">Pain: many AI research groups need someone who can turn research code into reliable, tested software — a gap academic researchers often can't fill themselves.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Research Software Engineer / Data Science RA · LinkedIn search: "Curtin University research software engineer"</div>
+      </div>
+
+      <div class="company-card primary">
+        <div class="company-name">Telethon Kids Institute</div>
+        <div class="company-type">Medical Research / Data · Perth</div>
+        <div class="company-why">A large Perth research institute running genomics and health data pipelines. Shilpa's Power BI/Tableau/SQL work on large datasets (5.8 million records) demonstrates she can handle real analytical scale, not just small dashboards.</div>
+        <div class="company-pain">Pain: growing volumes of health and genomic data need robust engineering and analysis support, not just point-and-click BI.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst / Bioinformatics Software Engineer · LinkedIn search: "Telethon Kids Institute data analyst"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 2 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge secondary">Tier 2 — Strong Secondary · 8 Companies</span>
+      <span class="tier-desc">Large Perth-headquartered resources and utility employers with production systems and growing data needs</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card secondary">
+        <div class="company-name">Rio Tinto</div>
+        <div class="company-type">Mining / Autonomous Systems · Perth</div>
+        <div class="company-why">Rio Tinto's Perth Operations Centre runs autonomous trains and trucks (AutoHaul) — large-scale production, networked embedded systems similar in shape to Shilpa's RDK-B work.</div>
+        <div class="company-pain">Pain: maintaining and improving reliability across large fleets of autonomous, networked equipment.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software Engineer, Autonomous Systems · LinkedIn search: "Rio Tinto autonomous systems engineer Perth"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">BHP</div>
+        <div class="company-type">Mining / Digital & Analytics Hub · Perth</div>
+        <div class="company-why">BHP's Perth-based digital and analytics hub builds internal data products and automation tools across the business.</div>
+        <div class="company-pain">Pain: bridging traditional operational technology with newer data/AI tooling — wide surface area for someone with both backgrounds.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst / Digital Engineer · LinkedIn search: "BHP digital analytics Perth"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Chevron Australia</div>
+        <div class="company-type">Energy · Perth</div>
+        <div class="company-why">Chevron's Perth office runs digital operations initiatives across its LNG assets, with significant production software underpinning day-to-day operations.</div>
+        <div class="company-pain">Pain: reliability engineering on production systems is a constant need — a direct parallel to Shilpa's defect-resolution track record.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software Engineer / Digital Operations · LinkedIn search: "Chevron Australia digital engineer Perth"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">South32</div>
+        <div class="company-type">Mining · Perth</div>
+        <div class="company-why">South32 is investing in digital transformation across its Perth-headquartered global mining operations.</div>
+        <div class="company-pain">Pain: legacy systems modernisation and improved reporting across multiple sites.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst / Systems Engineer · LinkedIn search: "South32 data analyst Perth"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Water Corporation</div>
+        <div class="company-type">WA Government Utility · Perth</div>
+        <div class="company-why">Runs large IoT and SCADA networks across the state and is investing in data and automation — C/C++ and networking background is directly relevant.</div>
+        <div class="company-pain">Pain: aging embedded and networking infrastructure paired with growing pressure to use operational data better.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software Engineer / Data Analyst, Digital Services · LinkedIn search: "Water Corporation WA software engineer"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Synergy</div>
+        <div class="company-type">WA Energy Retailer · Perth</div>
+        <div class="company-why">Growing internal data and digital team supporting customer analytics and smart-grid data.</div>
+        <div class="company-pain">Pain: needs analysts who can go beyond dashboards into more advanced analysis as smart-grid data volume grows.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst, Digital & Data · LinkedIn search: "Synergy WA data analyst"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Landgate</div>
+        <div class="company-type">WA Government Spatial Data · Perth</div>
+        <div class="company-why">Handles large-scale spatial and land data for the state government — squarely in Shilpa's data-analytics wheelhouse.</div>
+        <div class="company-pain">Pain: increasing demand to modernise how spatial data is processed and reported.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Data Analyst / Systems Developer · LinkedIn search: "Landgate data analyst Perth"</div>
+      </div>
+
+      <div class="company-card secondary">
+        <div class="company-name">Alcoa Australia</div>
+        <div class="company-type">Mining / Refining · Perth</div>
+        <div class="company-why">Long-running Perth refining operations with embedded control systems throughout the plants.</div>
+        <div class="company-pain">Pain: reliability of production and control software directly parallels Shilpa's defect-resolution experience at Tata Elxsi.</div>
+        <div class="company-pain" style="color:var(--cream3); margin-top:6px;">Who to find: Software / Controls Engineer · LinkedIn search: "Alcoa Australia software engineer Perth"</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIER 3 -->
+  <div class="tier-block">
+    <div class="tier-label">
+      <span class="tier-badge tertiary">Tier 3 — Apply via Job Boards · 4 Companies</span>
+      <span class="tier-desc">Enterprise — structured process, use SEEK and their careers page</span>
+    </div>
+    <div class="company-grid">
+
+      <div class="company-card tertiary">
+        <div class="company-name">Amazon Web Services</div>
+        <div class="company-type">Cloud / Tech · Perth office</div>
+        <div class="company-why">Global cloud provider with a Perth presence supporting resources-sector clients; Solutions Architect and Software Development Engineer roles are the closest fit.</div>
+        <div class="company-pain">Entry point: amazon.jobs, filter "Perth, WA." Mention the AI/RAG capstone explicitly in the application.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">Microsoft Australia</div>
+        <div class="company-type">Cloud / Tech · Perth presence</div>
+        <div class="company-why">Cloud and AI-adjacent roles are the strongest fit given her LangChain and Hugging Face experience.</div>
+        <div class="company-pain">Entry point: careers.microsoft.com, filter Perth.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">DXC Technology</div>
+        <div class="company-type">IT Services · Perth office</div>
+        <div class="company-why">Frequently hires software engineers and contractors for government and resources-sector clients in Perth.</div>
+        <div class="company-pain">Entry point: dxc.com careers page, filter Perth.</div>
+      </div>
+
+      <div class="company-card tertiary">
+        <div class="company-name">Data#3</div>
+        <div class="company-type">IT Services / Data · Perth office</div>
+        <div class="company-why">Strong fit for the Data Analyst track given its government and resources client base in WA.</div>
+        <div class="company-pain">Entry point: data3.com careers page, filter Perth.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 03 — STAKEHOLDERS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <h2 class="section-title">Who Exactly to Reach Out To</h2>
+    <span class="section-sublabel">Stakeholder Map — Who Feels the Pain</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Golden Rule</div>
+    <p>Don't message HR first. Go straight to the person who actually feels the production-reliability, AI-adoption, or reporting-backlog pain that Shilpa solves — they're the ones who will read a specific, relevant message and act on it, long before a role is ever posted.</p>
+  </div>
+
+  <table class="stakeholder-table">
+    <thead>
+      <tr>
+        <th>Title / Role</th>
+        <th>Company Size</th>
+        <th>Why They're the Right Person</th>
+        <th>Priority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CTO / Head of Engineering</td>
+        <td>10–200 people</td>
+        <td>Feels the pain of unreliable production systems and slow feature delivery directly. Four years of C/C++ defect-resolution experience is immediately useful to them.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Head of AI / ML Lead</td>
+        <td>Any size, dedicated AI function</td>
+        <td>Owns the gap between "AI pilot" and "AI in production." Shilpa's Whisper.cpp production migration is proof she can close exactly that gap.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Engineering Manager, Automation / Embedded Systems</td>
+        <td>50–500 (mining / resources)</td>
+        <td>Manages teams maintaining legacy embedded and control software. Shilpa's Tata Elxsi defect-resolution and team-leadership record speaks directly to this role.</td>
+        <td><span class="priority-dot dot-violet"></span>Highest</td>
+      </tr>
+      <tr>
+        <td>Head of Data / Analytics Manager</td>
+        <td>20–300 people</td>
+        <td>Owns the reporting and dashboarding backlog. Shilpa's Power BI, Tableau, and SQL work on large datasets shows she can contribute from day one.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Digital Transformation Lead</td>
+        <td>Large enterprise (mining / energy / government)</td>
+        <td>Responsible for modernising legacy systems and piloting AI. Shilpa's dual background covers both halves of that mandate.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>IT / Engineering Recruiter or Talent Partner</td>
+        <td>Any size</td>
+        <td>Useful as a secondary contact when the direct hiring manager isn't reachable, especially at larger enterprises.</td>
+        <td><span class="priority-dot dot-teal"></span>High</td>
+      </tr>
+      <tr>
+        <td>Senior Software / ML Engineer (peer, for referral)</td>
+        <td>Any size</td>
+        <td>A peer conversation can surface unlisted roles or an internal referral, especially valuable given Shilpa's limited local networking history so far.</td>
+        <td><span class="priority-dot dot-amber"></span>Medium</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- SECTION 04 — SEARCH TERMS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <h2 class="section-title">LinkedIn Search Terms</h2>
+    <span class="section-sublabel">Exact Strings · Filter by Perth, WA</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">Use the LinkedIn search bar, select <strong style="color:var(--cream)">People</strong>, then filter <strong style="color:var(--cream)">Location: Perth, Western Australia</strong>. For company-first: go to their company page and search their People tab. All strings below are copy-paste ready.</p>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Primary Decision-Makers</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"CTO" Perth</span>
+      <span class="search-term">"Head of Engineering" Perth</span>
+      <span class="search-term">"Head of AI" Perth Australia</span>
+      <span class="search-term">"Engineering Manager" mining Perth</span>
+      <span class="search-term">"Digital Transformation Lead" Perth</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Hiring Managers</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"Data Analytics Manager" Perth</span>
+      <span class="search-term">"ML Engineer" Lead Perth</span>
+      <span class="search-term">"Software Engineering Manager" Perth</span>
+      <span class="search-term">"Automation Engineering Manager" mining Perth</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Sector-Specific</span></div>
+    <div class="search-block-body">
+      <span class="search-term">"mining technology" software engineer Perth</span>
+      <span class="search-term">"resources sector" data analyst Perth</span>
+      <span class="search-term">"AI" energy Perth Australia</span>
+      <span class="search-term">"digital innovation" Perth mining OR energy</span>
+    </div>
+  </div>
+
+  <div class="search-block">
+    <div class="search-block-header"><span class="search-block-title">Peer / Referral Targets</span></div>
+    <div class="search-block-body">
+      <span class="search-term">Senior Software Engineer Perth</span>
+      <span class="search-term">Data Scientist Perth</span>
+      <span class="search-term">ML Engineer Perth Australia</span>
+    </div>
+  </div>
+
+  <div class="insight mt-4">
+    <div class="insight-label">Boolean Upgrade</div>
+    <p>("CTO" OR "Head of Engineering" OR "Head of AI") AND "Perth" AND ("mining" OR "energy" OR "AI") — run this as one combined search, then check 1st and 2nd connections first. Shilpa's UWA Master of Data Science network is worth searching separately for warm introductions into research and Curtin/Pawsey-adjacent contacts.</p>
+  </div>
+</div>
+
+
+<!-- SECTION 05 — RESEARCH PROTOCOL -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <h2 class="section-title">What to Check Before You Message Anyone</h2>
+    <span class="section-sublabel">10 Minutes. Do This Every Time.</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Simple Rule</div>
+    <p>"I'm an experienced software engineer with data science skills looking for a role" gets ignored. "I noticed your team's AI pilot announcement — I took a similar model from prototype to a production C++23 pipeline, 3 to 12 times faster" gets a reply. The difference is always specificity, and specificity always comes from ten minutes of research before sending anything.</p>
+  </div>
+
+  <ol class="protocol-steps">
+    <li class="protocol-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Open their LinkedIn profile. Click "Activity."</div>
+        <div class="step-body">Look for posts about hiring, digital transformation projects, AI pilots, or engineering team growth. In mining and energy specifically, watch for posts mentioning "digital twin," "automation," or "AI trial." A recent post about a production incident or system reliability issue is also a strong signal — that is exactly Shilpa's wheelhouse.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Go to their website. Look for AI, automation, or digital innovation language.</div>
+        <div class="step-body">Scan the careers page and news/media section for mentions of "digital," "automation," "AI," "machine learning," or "innovation hub." Mining and energy companies increasingly run a dedicated digital or innovation sub-page — read it for the actual problem being solved, not the marketing language.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Check their jobs on SEEK and LinkedIn.</div>
+        <div class="step-body">Three scenarios, three different angles: (1) a Software Engineer or Data Analyst role has been open 4+ weeks — a niche skill gap is likely the reason, so lead with that exact skill. (2) They're hiring data/AI roles in another city (Melbourne/Sydney) but not Perth — offer to build out the Perth presence or note relocation isn't needed. (3) No tech roles listed at all — this is where cold outreach matters most, since mining and resources companies often hire quietly through referrals.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Google the company name + "AI" OR "digital transformation" + 2026.</div>
+        <div class="step-body">Look for press releases about new AI pilots, digital transformation programs, or automation investments — these are the strongest possible openers. Also search company name + "outage" OR "system issue" 2025 or 2026: a public reliability problem is a natural opening for someone whose entire career has been fixing exactly that.</div>
+      </div>
+    </li>
+    <li class="protocol-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Write one sentence before you open LinkedIn to write the message.</div>
+        <div class="step-body">Answer this question on paper: <em>What is happening at this company right now that means they need someone who can do what Shilpa does?</em> Example answers: "They just announced an AI pilot but have no one who can get it into production." "Their automation or embedded systems team is stretched thin on a defect backlog." "Their data team is still doing manual BI reporting and hasn't started using their data for anything predictive." That sentence goes into the first line of the message — not into a paragraph at the end.</div>
+      </div>
+    </li>
+  </ol>
+</div>
+
+
+<!-- SECTION 06 — TRIGGER SIGNALS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <h2 class="section-title">Green Lights — When a Company Is Ready for You</h2>
+    <span class="section-sublabel">6 Things to Look For. Spot One = Message Them Today.</span>
+  </div>
+
+  <p style="font-size:13px; color:var(--cream3); margin-bottom:20px;">When you see any of these six things, that company goes to the top of your list. It means right now — not in three months — there's a problem only Shilpa's specific profile can solve.</p>
+
+  <div class="signal-grid">
+
+    <div class="signal-card">
+      <div class="signal-emoji">🤖</div>
+      <div class="signal-title">They just announced an AI pilot or AI feature</div>
+      <div class="signal-body">Companies that publicly commit to AI often don't yet have anyone who can move it from prototype to production — exactly what Shilpa did with the Whisper.cpp migration.</div>
+      <div class="signal-example">"Saw your team's AI pilot announcement — I recently took a speech-to-text model from a Python prototype to a production C++23 pipeline, 3 to 12 times faster. Happy to talk through what that jump usually takes."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">⚙️</div>
+      <div class="signal-title">A software or automation role has been open 4+ weeks</div>
+      <div class="signal-body">A long-open technical role in mining or energy usually means the required skill combination is hard to find locally.</div>
+      <div class="signal-example">"Noticed the automation engineer role's been open a while — my background is four years of production C/C++ on networked systems, plus hands-on AI work, which is a less common combination."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">📊</div>
+      <div class="signal-title">Their data team is still manual / dashboard-only</div>
+      <div class="signal-body">If a company's job ads mention manual reporting or only basic BI needs, there's room to introduce more advanced analytics.</div>
+      <div class="signal-example">"Noticed your team's reporting is still largely manual — I built a Power BI dashboard over 5.8 million records that surfaced lending risk patterns automatically."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🏗️</div>
+      <div class="signal-title">A digital transformation or modernisation program was just announced</div>
+      <div class="signal-body">These programs need engineers who can work across old and new systems simultaneously.</div>
+      <div class="signal-example">"Saw the digital transformation program you're running — that kind of legacy-to-modern bridge is exactly the work I did stabilising the RDK-B platform at Tata Elxsi."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🐛</div>
+      <div class="signal-title">A public system reliability issue or outage</div>
+      <div class="signal-body">A visible reliability problem shows exactly where Shilpa's defect-resolution track record is most relevant.</div>
+      <div class="signal-example">"Saw the recent system outage — I spent four years diagnosing and fixing production defects on a platform running across millions of devices, including two fixes now merged into open source."</div>
+    </div>
+
+    <div class="signal-card">
+      <div class="signal-emoji">🎓</div>
+      <div class="signal-title">A new grad or early-career hiring push in data or AI</div>
+      <div class="signal-body">Signals openness to candidates with strong technical foundations rather than requiring a decade of experience.</div>
+      <div class="signal-example">"Saw you're building out your data/AI team — I recently finished a Master of Data Science with a hands-on RAG/LLM capstone, on top of four years of production engineering experience."</div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- SECTION 07 — MESSAGE TEMPLATES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <h2 class="section-title">Message Templates</h2>
+    <span class="section-sublabel">5 Templates · LinkedIn DM · Connection Note · Follow-Up</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">One Rule for Every Message</div>
+    <p>The message is about their world, not Shilpa's background. Open with something specific you noticed about their company or situation. Name the exact problem that probably creates for them. Then — briefly — show you've already solved this. End with a low-friction ask. <strong>Their pain first. One proof point second. Simple ask third.</strong> Shilpa's rare differentiator — production engineering plus real, shipped AI work — should show up as evidence, never as a list of tools.</p>
+  </div>
+
+  <!-- Template A -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template A — CTO / Head of Engineering (Software Engineering + AI Angle)</div>
+        <div class="msg-subtitle">Use when: reaching a technical leader with production systems and an interest in AI</div>
+      </div>
+      <div class="msg-char">Lead with the production+AI combination. Be specific and technical.</div>
+    </div>
+    <div class="msg-body"><span class="placeholder">[CONNECTION REQUEST — 300 char max]</span>
+
+Hi <span class="placeholder">[First Name]</span>, I noticed <span class="placeholder">[specific: recent AI pilot / automation program / open engineering role]</span>. I'm a Perth-based software engineer with production C/C++ experience and hands-on AI/RAG work — thought it was worth connecting.
+
+---
+
+<span class="placeholder">[DM — 2–3 days after connecting]</span>
+
+Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific observation — their AI pilot, automation program, or open role]</span>.
+
+Getting an AI prototype into something reliable enough for production is usually the hard part, not building the demo.
+
+I spent close to four years as a Senior Software Engineer at Tata Elxsi, owning production C/C++ on a networking platform running across millions of devices, including two bug fixes now merged into the open-source Dibbler DHCPv6 library. More recently, I migrated a real-time speech-to-text pipeline from Python to C++23, cutting inference latency 3 to 12 times.
+
+Perth-based, full Australian working rights, available immediately.
+
+Worth a 15-minute call?
+
+Shilpa</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Opens with something specific about their AI or automation situation, not about Shilpa.</div>
+      <div class="msg-annotation-row">Names the production-readiness problem in their language, not jargon.</div>
+      <div class="msg-annotation-row">Uses two concrete numbers — millions of devices, 3 to 12x — rather than a skills list.</div>
+      <div class="msg-annotation-row">Closes with a low-friction, specific ask.</div>
+    </div>
+  </div>
+
+  <!-- Template B -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template B — Head of Data / Analytics Manager (Data Analyst Angle)</div>
+        <div class="msg-subtitle">Use when: reaching a data/analytics leader still doing manual or basic BI reporting</div>
+      </div>
+      <div class="msg-char">Lead with reporting pain points and one concrete BI number.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific observation — e.g. your team's reporting is still largely manual, or a recent data hire post]</span>.
+
+Manual reporting eats time that could go into more useful analysis, and it's usually the first thing that becomes a bottleneck as data volume grows.
+
+I built an interactive Power BI dashboard analysing five years of UK mortgage data — 5.8 million records — to surface lending trends and borrower risk automatically. I also bring SQL, Tableau, and R for statistical modelling from my Master of Data Science.
+
+As a bonus, I've also done hands-on LLM/RAG work, so I can help think about where AI genuinely adds value to a reporting stack versus where it's just noise.
+
+Perth-based, full Australian working rights, available immediately. Worth a quick conversation?
+
+Shilpa</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Names two pain points — manual reporting, growing data volume — recognisable to any analytics manager.</div>
+      <div class="msg-annotation-row">Leads with the one number that matters most for this audience, tied to a named tool.</div>
+      <div class="msg-annotation-row">Positions the AI/ML background as a bonus rather than the headline, matching the audience.</div>
+    </div>
+  </div>
+
+  <!-- Template C -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template C — Head of AI / ML Lead (AI/ML Engineering Angle)</div>
+        <div class="msg-subtitle">Use when: reaching someone building or scaling an AI/ML function</div>
+      </div>
+      <div class="msg-char">Technical, focused on production-readiness, not model theory.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I noticed <span class="placeholder">[specific observation — e.g. their AI team is hiring, or a recent AI/ML initiative]</span>.
+
+A lot of AI work stalls at the prototype stage because it's hard to find people who can also make it run reliably in production.
+
+For my Master of Data Science capstone, I fine-tuned a Phi-3.5 Mini model and built a full RAG pipeline (LangChain, ChromaDB, LoRA/QLoRA) on the Pawsey Setonix supercomputer. Separately, I took a production speech-to-text pipeline from Python to C++23 using Whisper.cpp, cutting inference latency 3 to 12 times — the kind of production-hardening step that usually gets skipped.
+
+I'm not asking if you're hiring. I'm asking whether it's worth 15 minutes to talk about where the research-to-production gap is on your team.
+
+Shilpa</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Names the specific failure mode — the prototype-to-production gap — that AI leads recognise immediately.</div>
+      <div class="msg-annotation-row">Uses two concrete, verifiable proof points instead of a tools list.</div>
+      <div class="msg-annotation-row">Closes with a low-pressure ask that doesn't require an open role to exist.</div>
+    </div>
+  </div>
+
+  <!-- Template D -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template D — Senior Software / ML Engineer (Peer Outreach for Referral)</div>
+        <div class="msg-subtitle">Use when: Reaching someone 1–2 levels above. Asking for insight, not a job.</div>
+      </div>
+      <div class="msg-char">Peer tone. No job ask. Ask for a conversation.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+I came across your profile while researching <span class="placeholder">[company]</span> — I've been following what your team has been building with <span class="placeholder">[specific: their stack / product / initiative]</span>.
+
+I'm a Perth-based software engineer — C/C++, Python, LangChain/Hugging Face — currently transitioning from a Senior Software Engineer role in India into the Australian market after a Master of Data Science at UWA. Actively looking for my next move.
+
+Not asking you to hire me. Just genuinely curious how your team is structured and whether there are paths that don't always make it onto the job boards.
+
+Happy to grab a virtual coffee if useful.
+
+Shilpa</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">Peer framing throughout — no job ask, just curiosity about how the team works.</div>
+      <div class="msg-annotation-row">Opens with a specific observation about their team or product, not a generic compliment.</div>
+      <div class="msg-annotation-row">"Not asking you to hire me" removes the pressure that makes people avoid replying.</div>
+    </div>
+  </div>
+
+  <!-- Template E -->
+  <div class="msg-block">
+    <div class="msg-header">
+      <div class="msg-header-left">
+        <div class="msg-title">Template E — Follow-Up (No Reply After 7 Days)</div>
+        <div class="msg-subtitle">Use when: First message ignored. Once only. Then move on.</div>
+      </div>
+      <div class="msg-char">Shorter than the first. No apology.</div>
+    </div>
+    <div class="msg-body">Hi <span class="placeholder">[First Name]</span>,
+
+Just following up in case my last message got buried.
+
+Perth-based software engineer with production C/C++ experience and hands-on AI/RAG work, full Australian working rights, available immediately. Recently cut a speech-to-text pipeline's inference time 3 to 12 times, moving it from Python to C++23.
+
+If the timing's off, no problem at all. If there's something worth exploring, I'm easy to reach.
+
+Shilpa</div>
+    <div class="msg-annotation">
+      <div class="msg-annotation-row">"In case it got buried" — assumes good faith. No guilt. Easy to open and reply to.</div>
+      <div class="msg-annotation-row">Shorter than the first message. Confident people don't over-explain when following up.</div>
+      <div class="msg-annotation-row">Send this once. If no reply: mark as dead, move on. No third message. Ever.</div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- SECTION 08 — THE RULES -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <h2 class="section-title">The Rules</h2>
+    <span class="section-sublabel">What Works. What Kills the Message.</span>
+  </div>
+
+  <div class="do-dont">
+    <div class="dd-card do">
+      <div class="dd-header">✓ Do This</div>
+      <div class="dd-body">
+        <ul>
+          <li>Reference something specific about their company or situation in line one. Every single time.</li>
+          <li>Match the message to the audience. CTO / Head of Engineering = production reliability and the C++23 migration numbers. Head of Data / Analytics = the Power BI / 5.8 million-record story. Head of AI / ML = the fine-tuning and RAG capstone plus the production-hardening angle.</li>
+          <li>Use one number per message — 3 to 12x latency improvement, millions of devices in production, or 5.8 million records analysed. Each one tells the whole story alone.</li>
+          <li>Lead with the "production engineer who also ships working AI" angle whenever the company is in mining, energy, or AI-adopting tech — that's the differentiator almost no one else at her level has.</li>
+          <li>Connect first, DM 2–3 days later. A person who accepted your request is already warmer than a cold DM.</li>
+          <li>Follow up once at day 7. Then mark as dead and move on. Two messages maximum.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dd-card dont">
+      <div class="dd-header">✗ Never This</div>
+      <div class="dd-body">
+        <ul>
+          <li>"I hope this message finds you well" or "I am passionate about AI." Delete. Every time.</li>
+          <li>Listing every tool — C, C++, Python, SQL, Docker, LangChain, Power BI, R, and so on — in one message. Pick what's relevant to the audience. The rest stays on the resume.</li>
+          <li>Leading with "I am currently looking for opportunities." This centres Shilpa, not them. Their problem comes first.</li>
+          <li>Sending the same message to 50 people with only the name changed. People talk.</li>
+          <li>Mentioning "graduate" or "junior" anywhere in the message. Four years of production experience plus a completed master's degree is not junior work, even for a first Australian role.</li>
+          <li>Sending a third follow-up. It signals desperation, not persistence.</li>
+          <li>Apologising for reaching out. Shilpa is offering to solve a real problem. That needs no apology.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 09 — TRACKING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <h2 class="section-title">Tracking System</h2>
+    <span class="section-sublabel">Google Sheet · Update Daily</span>
+  </div>
+
+  <div class="insight">
+    <div class="insight-label">The Only Number That Matters Every Friday</div>
+    <p><strong>Reply rate.</strong> Below 15% means fix the message before sending more. Above 25% means it's working. Above 40% means the "production engineer who ships working AI" framing is landing perfectly. Fix the message before fixing the volume — one well-placed message to the right person beats ten generic ones to the wrong inbox.</p>
+  </div>
+
+  <table class="track-table">
+    <thead>
+      <tr>
+        <th>Person</th>
+        <th>Company</th>
+        <th>Title</th>
+        <th>Trigger Signal</th>
+        <th>Template</th>
+        <th>Date Sent</th>
+        <th>Status</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>David Chen</td>
+        <td>iCetana</td>
+        <td>Head of Engineering</td>
+        <td>Posted about a new anomaly-detection model going into production</td>
+        <td>A</td>
+        <td>14 Jul</td>
+        <td><span class="status-pill sp-sent">Sent</span></td>
+        <td>Led with the Whisper.cpp latency number.</td>
+      </tr>
+      <tr>
+        <td>Amara Osei</td>
+        <td>RAC WA</td>
+        <td>Data Analytics Manager</td>
+        <td>Job ad mentioned a manual reporting backlog</td>
+        <td>B</td>
+        <td>15 Jul</td>
+        <td><span class="status-pill sp-replied">Replied</span></td>
+        <td>Asked for a portfolio link — sending the Power BI dashboard sample, next step is a call this week.</td>
+      </tr>
+      <tr>
+        <td>Priya Nathan</td>
+        <td>Fortescue Future Industries</td>
+        <td>Engineering Manager, Automation</td>
+        <td>LinkedIn post about an AI pilot for site automation</td>
+        <td>C</td>
+        <td>16 Jul</td>
+        <td><span class="status-pill sp-followup">Follow-Up Due</span></td>
+        <td>Template C sent. Follow up 23 Jul if no reply.</td>
+      </tr>
+      <tr>
+        <td>Michael Tran</td>
+        <td>Water Corporation</td>
+        <td>Software Engineer, Digital Services</td>
+        <td>Peer contact via UWA alumni network</td>
+        <td>D</td>
+        <td>10 Jul</td>
+        <td><span class="status-pill sp-dead">No Reply</span></td>
+        <td>Followed up once on 17 Jul. No response. Dead. Move on.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<div class="insight">
+  <div class="insight-label">The Mindset That Makes This Work</div>
+  <p>Shilpa is not asking for an opportunity. She's offering something genuinely rare at her level: close to four years of production C/C++ experience on systems running across millions of devices, combined with real, shipped AI/ML work — a Python-to-C++23 speech-to-text migration and a fine-tuned RAG tutoring system, not just coursework. The market is full of software engineers who can write code to spec. It's almost empty of software engineers who can also build and ship the AI layer on top of it. That's the positioning. That's the message. Own it without apology.</p>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Ark<span>.</span></div>
+  <div class="footer-meta">Shilpa Sandhya · Cold Outreach Playbook · Confidential · © 2026 Ark Abroad</div>
+</div>
+
+</div>
+</body>
+</html>
